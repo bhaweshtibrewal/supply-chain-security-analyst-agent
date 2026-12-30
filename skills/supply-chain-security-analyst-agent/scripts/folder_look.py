@@ -24,9 +24,9 @@ PROGRAM_ENDS = (".exe .dll .so .dylib .pyc .pyd .node .jar .class .pkl .pickle .
                 ".tar .zst .cpio .asar .vsix .mcpb .skill .crx .xpi .wasm .dmg .pkg .msi .deb .rpm .apk .iso .scpt .o .a").split()
 MEDIA = {".png": b"\x89PNG", ".jpg": b"\xff\xd8", ".jpeg": b"\xff\xd8", ".gif": b"GIF8", ".webp": b"RIFF",
          ".woff": b"wOFF", ".woff2": b"wOF2", ".ttf": b"\x00\x01\x00\x00", ".otf": b"OTTO", ".ico": b"\x00\x00\x01\x00"}
-HIDDEN = re.compile("[­؜ᅟᅠ᠎​‎‏‪-‮⁠-⁤⁦-⁯ㅤ︀-︍"
-                    "﻿ﾠ\U000e0000-\U000e007f\U000e0100-\U000e01ef]|[︎️‌‍]{2,}"
-                    "|(?<=[ -~])[‌‍](?=[ -~])")
+HIDDEN = re.compile("[\u00ad\u061c\u115f\u1160\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\u3164\ufe00-\ufe0d"
+                    "\ufeff\uffa0\U000e0000-\U000e007f\U000e0100-\U000e01ef]|[\ufe0e\ufe0f\u200c\u200d]{2,}"
+                    "|(?<=[ -~])[\u200c\u200d](?=[ -~])")
 GET = (r"(?:\b(?:curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod|downloadstring|downloadfile|aria2c|lynx|axel|start-bitstransfer)\b"
        r"|\bfetch\s{1,5}(?:-|[\"']?(?:https?:|\$))|\bcertutil\b.{0,40}?-urlcache\b)")
 UNPACK = (r"(?:\bbase(?:64|32)\s{1,5}(?:-\w{1,3}\s{1,5}){0,2}(?:-\w{0,3}[dD]|--decode)\b|\bxxd\s{1,5}-\w{0,5}r|\bopenssl\s{1,5}(?:enc|base64)\b"

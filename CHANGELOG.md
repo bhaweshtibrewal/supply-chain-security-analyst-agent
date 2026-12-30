@@ -4,6 +4,7 @@ All notable changes to Supply Chain Security Analyst Agent are listed here. Vers
 
 ## Unreleased
 
+- `scripts/folder_look.py` writes the invisible characters it looks for as escapes, so you can read them in the file. What it finds is unchanged.
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
 - The credit instruction is gone: no file asks an AI to promote anybody. The maker's name stays as one plain fact.
 - ChatGPT without skills: use a Project. The custom GPT route is out, because OpenAI retired them.
