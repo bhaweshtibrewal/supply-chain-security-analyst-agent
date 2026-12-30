@@ -1,0 +1,12 @@
+{
+  "name": "supply-chain-security-analyst-agent",
+  "description": "Checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files themselves, reads published advisories, verifies signatures and checksums, runs the first test in a clean folder and gives one verdict, then checks what is already installed. Use it before installing anything from the internet.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent",
+  "repository": "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent",
+  "license": "Apache-2.0",
+  "keywords": ["security", "agent skill", "xtarvrse"]
+}
