@@ -226,6 +226,9 @@ def host_of(rest):
     return host.lower().rstrip(".,;")
 
 
+SHOWN = 5  # flags of one kind printed for one file
+
+
 def look(root):
     """Return (flags, hosts, notes). Raises OSError when the folder itself cannot be read."""
     os.listdir(root)
@@ -536,8 +539,15 @@ def main(argv=None):
                           "meaning": "a list to open, not a verdict"}, indent=2))
         return code
     print("read %d of %d files, flags to open: %d" % (notes["read"], notes["files"], len(flags)))
+    # one hostile file must not bury the flags of the others: show the first few of each kind, then count the rest
+    groups = {}
     for x in flags:
-        print("%s:%s  %s  %s" % (safe(x["file"]), x["line"] or "-", x["flag"], safe(x["text"])))
+        groups.setdefault((x["file"], x["flag"]), []).append(x)
+    for (name, kind), found in groups.items():
+        for x in found[:SHOWN]:
+            print("%s:%s  %s  %s" % (safe(name), x["line"] or "-", kind, safe(x["text"])))
+        if len(found) > SHOWN:
+            print("%s:-  %s  and %d more in this file: open all of it, or use --json" % (safe(name), kind, len(found) - SHOWN))
     if hosts:
         print("addresses seen in code (not a full list):")
         for h, where in hosts.items():
