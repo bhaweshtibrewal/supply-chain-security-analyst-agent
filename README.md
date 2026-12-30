@@ -1,28 +1,56 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="Supply Chain Security Analyst Agent: Checks outside packages, tools, AI agent skills and connectors before anyone installs them. An open-source AI agent skill." width="100%">
-  </picture>
-</p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Supply Chain Security Analyst Agent: Know what a tool will do to your machine before you install it. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+</picture>
 
 # Supply Chain Security Analyst Agent: AI agent skill
 
+<h3>Know what a tool will do to your machine before you install it.</h3>
+
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
+
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.1.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/supply-chain-security-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of folder_look.py: three flagged lines in one invented tool, then none in another." width="100%"></picture></p>
+
+</div>
+
 **Supply Chain Security Analyst Agent** is a free, open-source AI agent skill. It checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files themselves, reads published advisories, verifies signatures and checksums, runs the first test in a clean folder and gives one verdict, then checks what is already installed. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE) [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-30363d)](CHANGELOG.md) [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](skills/supply-chain-security-analyst-agent/SKILL.md) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-30363d)](.claude-plugin/plugin.json) [![Checks](https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent/actions/workflows/check.yml/badge.svg)](https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent/actions/workflows/check.yml)
-
-> **Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents**
-
-## Quick install
-
-```bash
-npx skills add bhaweshtibrewal/supply-chain-security-analyst-agent
-```
-
-It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot
-and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).
-
 ## What it does
+
+<h3>It reads and never runs</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It reads and never runs: a captured run" width="470">
+
+It lists the lines to open, with file and line number, without running anything in the folder.
+
+<br clear="all">
+
+<h3>A scan that skipped things is caught</h3>
+
+<img align="right" src="assets/row-2.svg" alt="A scan that skipped things is caught: a captured run" width="470">
+
+It compares what exists with what was checked, so anything the scan never reached shows up by name.
+
+<br clear="all">
+
+<h3>One verdict, with limits</h3>
+
+<img align="right" src="assets/row-3.svg" alt="One verdict, with limits: quoted from the worked example" width="470">
+
+Each item ends as use, use with limits, wait or no, with the reason in a line or two.
+
+<br clear="all">
+
+**What it won't do:** alerts on dependencies inside your own code (use the [Security Engineer Agent](https://github.com/bhaweshtibrewal/security-engineer-agent)) or legal sign-off (use the [Head of Legal Agent](https://github.com/bhaweshtibrewal/head-of-legal-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
 
 It works through eight steps for each item: prove the source, read the licence on the repo and the files, read the advisories,
 check signatures, look inside without running it, judge the access it asks for, run it once in a container and give one
@@ -33,23 +61,51 @@ You get a one-page verdict card per item: use, use with limits, wait or no, with
 Two read-only scripts come with it. `folder_look.py` lists the lines to open in a folder and what it could not read. `coverage_check.py`
 shows what a scan missed.
 
-## When to use it
+</details>
 
-The skill loads when a request looks like one of these:
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
 
-- "Is this repo safe to install?"
-- "Check these agent skills before I add them."
-- "Which of my installed packages are on this list of bad versions?"
-- "This tool wants screen access. Should I allow it?"
-- "Can we use these files in a client project?"
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
 
-## Example prompts
-
-```text
-Check this tool before I install it: <link>. I want it for product demos on my laptop.
-
-Look through my agent skills folder. Tell me which ones are a real problem and what you did not check.
+```bash
+git clone https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent
+cd supply-chain-security-analyst-agent/examples
+python3 ../skills/supply-chain-security-analyst-agent/scripts/folder_look.py tools/tool-a/
+python3 ../skills/supply-chain-security-analyst-agent/scripts/folder_look.py tools/tool-b/
+python3 ../skills/supply-chain-security-analyst-agent/scripts/folder_look.py tools/tool-a/ | head -3
+python3 ../skills/supply-chain-security-analyst-agent/scripts/coverage_check.py --expected tools/ --reports reports/
 ```
+
+</details>
+
+## Quick install
+
+```bash
+npx skills add bhaweshtibrewal/supply-chain-security-analyst-agent
+```
+
+It works as a Claude skill and a Claude Code plugin. The routes for ChatGPT, Gemini, Codex, Cursor, GitHub Copilot
+and local agents are under [Use it with](#use-it-with). Every install route is under [Install](#install).
+
+## Use it over MCP
+
+Load this agent, or the whole AI crew, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
+Gemini CLI and more) with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
+It runs on your own machine and checks every file against the hub catalogue.
+
+```bash
+# this agent only
+claude mcp add supply-chain-security-analyst -- npx -y bhaweshtibrewal-crew --only supply-chain-security-analyst-agent
+# the whole crew
+claude mcp add crew -- npx -y bhaweshtibrewal-crew
+```
+
+Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
+
+<details>
+<summary><b>How it works and the rules it follows</b></summary>
 
 ## How it works
 
@@ -71,6 +127,34 @@ From `SKILL.md`, word for word:
 - Never weaken a machine's protection to make an install work. If the system blocks it, report that.
 - Licence answers are drafts for a person with authority.
 - A clean result is not proof of safety. Say what you did not check.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
+
+## When to use it
+
+The skill loads when a request looks like one of these:
+
+- "Is this repo safe to install?"
+- "Check these agent skills before I add them."
+- "Which of my installed packages are on this list of bad versions?"
+- "This tool wants screen access. Should I allow it?"
+- "Can we use these files in a client project?"
+
+## Example prompts
+
+```text
+Check this tool before I install it: <link>. I want it for product demos on my laptop.
+
+Look through my agent skills folder. Tell me which ones are a real problem and what you did not check.
+```
+
+</details>
+
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -98,6 +182,11 @@ One copy into the shared `.agents/skills/` folder serves Codex, Antigravity, Gem
 git clone https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent
 mkdir -p ~/.agents/skills && cp -R supply-chain-security-analyst-agent/skills/supply-chain-security-analyst-agent ~/.agents/skills/
 ```
+
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
 
 ## FAQ
 
@@ -128,6 +217,11 @@ Yes, through a local agent that loads skills, such as OpenCode or goose. Copy th
 ### Is Supply Chain Security Analyst Agent free?
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
+
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
 
 ## Install
 
@@ -167,6 +261,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -181,7 +280,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -199,6 +298,8 @@ pip install skills-ref && agentskills validate skills/supply-chain-security-anal
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -218,4 +319,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Supply Chain Security Analyst Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents**
+> **See every agent in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
