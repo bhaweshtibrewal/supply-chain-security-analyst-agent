@@ -2,6 +2,12 @@
 
 All notable changes to Supply Chain Security Analyst Agent are listed here. Versions follow semantic versioning.
 
+## v0.3.2
+
+- The page has a new title: "Supply Chain Security Analyst: check new tools before they touch your machine". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.3.1
 
 - Fixed: `folder_look.py` gave no flag for a line that deletes your home folder, one of its main folders or the whole disk. The new flag is `mass-delete`. Cleaning up a folder deeper down is not flagged.

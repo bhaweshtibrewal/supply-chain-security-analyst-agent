@@ -5,13 +5,13 @@
   <img src="assets/header-light.png" alt="Supply Chain Security Analyst Agent: Know what a tool will do to your machine before you install it. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
-# Supply Chain Security Analyst Agent: AI agent skill
+# Supply Chain Security Analyst: check new tools before they touch your machine
+
+AI agent skill for Claude, ChatGPT and Gemini. Works in Claude Code, Codex, Cursor and GitHub Copilot too.
 
 <h3>Know what a tool will do to your machine before you install it.</h3>
 
-Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
-
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.3.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/supply-chain-security-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.3.2" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/supply-chain-security-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -313,6 +313,17 @@ It knows a fixed list of patterns, so a new trick gives no flag. Pictures and fo
 A single file next to the folders is listed as left out, not counted.
 
 </details>
+
+## Make this agent better
+
+Did it get something wrong? You can help from your browser. No terminal and no setup.
+
+- **Tell us what went wrong:** [open the form](https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent/issues/new?template=agent-got-it-wrong.yml&agent=Supply%20Chain%20Security%20Analyst%20Agent). It asks three things: what you asked, what came back and what you expected.
+- **Fix the words yourself:** [open this agent's text](https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent/edit/main/skills/supply-chain-security-analyst-agent/SKILL.md), change it and press the green button. GitHub makes
+  your own copy and the pull request.
+- **Suggest an agent we do not have:** [open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml).
+
+Every report gets an answer or a fix within 15 days. [How it works, in one page](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CONTRIBUTING.md).
 
 ## About the maker
 

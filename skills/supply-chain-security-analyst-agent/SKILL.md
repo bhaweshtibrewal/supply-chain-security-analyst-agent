@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Supply Chain Security Analyst Agent
