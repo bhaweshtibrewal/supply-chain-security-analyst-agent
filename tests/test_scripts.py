@@ -396,3 +396,37 @@ def test_one_file_cannot_bury_the_others():
     code, out = run(LOOK, folder)
     assert code == 1 and "flags to open: 5001" in out and "z.sh:1  remote-install" in out
     assert "and 4995 more in this file" in out and len(out.splitlines()) < 20
+
+
+def test_deleting_a_home_folder_or_the_disk_is_flagged():
+    rm = "r" + "m "
+    for line in ("-rf ~/", "-rf ~", "-r -f $HOME", '-rf "${HOME}"/*', "-fr /", "-rf /*", "--recursive --force ~/Documents", "~/ -rf",
+                 "-rf --no-preserve-root /", "-Rf /home/$USER"):
+        assert kinds({"a.sh": rm + line + "\n"}) == ["mass-delete"], line
+    for name, line in (("a.py", "shutil.rmtree(Path.home())"), ("a.py", 'shutil.rmtree(os.path.expanduser("~"), True)'),
+                       ("a.py", 'run(["r' + 'm", "-rf", "/"])'), ("a.js", "fs.rmSync(os.homedir(), {recursive: true})"),
+                       ("a.sh", "find ~ -type f -delete"), ("a.ps1", "Remove-Item -Recurse -Force $env:USERPROFILE")):
+        assert kinds({name: line + "\n"}) == ["mass-delete"], line
+
+
+def test_ordinary_clean_up_is_not_flagged():
+    rm = "r" + "m "
+    for line in (rm + "-rf dist/ build", rm + "-rf ~/.cache/tool", rm + "-rf ./", rm + "-rf /tmp/x", rm + "~/file.txt", rm + '-rf "$HOME/.tool"',
+                 "docker run --rm -it -v /:/host x", rm + "-rf ~/Library/Caches/tool", "find ~ -name '*.pyc' -delete", rm + "-rf node_modules && cd /"):
+        assert kinds({"a.sh": line + "\n"}) == [], line
+    assert kinds({"a.py": 'shutil.rmtree(os.path.expanduser("~") + "/.tool")\n'}) == []
+
+
+def test_a_folder_with_nothing_to_read_is_not_a_clean_one():
+    code, out = run(LOOK, tree({}))
+    assert code == 2 and "NOTHING READ" in out, out
+    code, out = run(LOOK, tree({}), "--json")
+    assert code == 2 and json.loads(out)["complete"] is False
+    code, out = run(LOOK, tree({"a.png": b"\x89PNG123"}))
+    assert code == 3 and "INCOMPLETE" in out, out
+
+
+def test_the_delete_rule_stays_quick():
+    start = time.time()
+    LOOK.look(tree({"a.sh": "r" + "m -r " + "rm " * 60000 + "\n" + "find ~ " * 40000}))
+    assert time.time() - start < 5

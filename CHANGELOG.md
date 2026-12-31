@@ -2,6 +2,12 @@
 
 All notable changes to Supply Chain Security Analyst Agent are listed here. Versions follow semantic versioning.
 
+## v0.3.1
+
+- Fixed: `folder_look.py` gave no flag for a line that deletes your home folder, one of its main folders or the whole disk. The new flag is `mass-delete`. Cleaning up a folder deeper down is not flagged.
+- Fixed: `folder_look.py` on an empty folder said "flags to open: 0" with exit 0. It now says that nothing was read (exit 2). A folder with only pictures or fonts is INCOMPLETE (exit 3).
+- `SKILL.md` and the README now say what the scripts do not see.
+
 ## v0.3.0
 
 - `scripts/folder_look.py` writes the invisible characters it looks for as escapes, so you can read them in the file. What it finds is unchanged.
