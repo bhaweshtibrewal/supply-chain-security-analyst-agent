@@ -80,14 +80,6 @@ python3 ../skills/supply-chain-security-analyst-agent/scripts/coverage_check.py 
 
 </details>
 
-## What the script does not see
-
-`folder_look.py`: It does not see what a dependency or a download holds, or a command built from pieces when it runs.
-It knows a fixed list of patterns, so a new trick gives no flag. Pictures and fonts are listed, not read.
-
-`coverage_check.py`: It does not see whether a check was a good one, or a report that is older than the item.
-A single file next to the folders is listed as left out, not counted.
-
 ## Quick install
 
 ```bash
@@ -306,6 +298,19 @@ pip install skills-ref && agentskills validate skills/supply-chain-security-anal
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the script does not see
+
+`folder_look.py`: It does not see what a dependency or a download holds, or a command built from pieces when it runs.
+It knows a fixed list of patterns, so a new trick gives no flag. Pictures and fonts are listed, not read.
+
+`coverage_check.py`: It does not see whether a check was a good one, or a report that is older than the item.
+A single file next to the folders is listed as left out, not counted.
 
 </details>
 
