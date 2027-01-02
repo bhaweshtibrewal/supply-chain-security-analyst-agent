@@ -1,17 +1,17 @@
 # Supply Chain Security Analyst Agent
 
-> Supply Chain Security Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know what a tool will do to your machine before you install it. Proves the source, reads the licence on the files, reads the advisories, checks signatures, looks inside without running anything and does the first run in a throwaway folder. Ends with one verdict card and a list of what was not checked. Free under Apache-2.0.
+> Supply Chain Security Analyst Agent: an AI agent skill for any AI assistant or agent. Know what a tool will do to your machine before you install it. Proves the source, reads the licence on the files, reads the advisories, checks signatures, looks inside without running anything and does the first run in a throwaway folder. Ends with one verdict card and a list of what was not checked. Free under Apache-2.0.
 
 Supply Chain Security Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.3.2. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.3.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/supply-chain-security-analyst-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/supply-chain-security-analyst-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -23,7 +23,7 @@ Licence: Apache-2.0. Version: 0.3.2. The skill file is the source of truth for t
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/supply-chain-security-analyst-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/supply-chain-security-analyst-agent` then `/plugin install supply-chain-security-analyst-agent@supply-chain-security-analyst-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/supply-chain-security-analyst-agent` then `/plugin install supply-chain-security-analyst-agent@supply-chain-security-analyst-agent`
 
 ## Optional
 

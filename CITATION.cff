@@ -2,27 +2,21 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Supply Chain Security Analyst Agent"
-abstract: "Supply Chain Security Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files themselves, reads published advisories, verifies signatures. Free under Apache-2.0."
+abstract: "Supply Chain Security Analyst Agent: an AI agent skill for any AI assistant or agent. It checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files themselves, reads published advisories, verifies signatures. Free under Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
 repository-code: "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.3.2"
-date-released: 2027-01-01
+version: "0.3.3"
+date-released: 2027-01-02
 keywords:
   - "Supply Chain Security Analyst AI agent"
   - "Supply Chain Security Analyst agent skill"
   - "AI agent skill"
-  - "Claude Code skill"
-  - "Claude Code plugin"
   - "skills AI worker"
   - "open-source AI worker"
   - "AGENTS.md instructions"
   - "Agent Skills format"
-  - "Claude skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"

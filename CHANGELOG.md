@@ -2,6 +2,11 @@
 
 All notable changes to Supply Chain Security Analyst Agent are listed here. Versions follow semantic versioning.
 
+## v0.3.3
+
+- The public text no longer names specific AI tools: it says any AI assistant or agent.
+- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.
+
 ## v0.3.2
 
 - The page has a new title: "Supply Chain Security Analyst: check new tools before they touch your machine". What it runs in stands in the first line under it.
