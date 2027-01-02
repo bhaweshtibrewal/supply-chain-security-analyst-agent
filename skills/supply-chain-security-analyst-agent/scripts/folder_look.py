@@ -36,13 +36,15 @@ UNPACK = (r"(?:\bbase(?:64|32)\s{1,5}(?:-\w{1,3}\s{1,5}){0,2}(?:-\w{0,3}[dD]|--d
           r"|\buudecode\b)")
 SHELL = r"(?:/[\w./-]{0,60}/)?(?:ba|z|da|k|fi)?sh\b"
 # After "python3 -": a "<" that still gives it the pipe, a program or the output of a command. Other files and blocks of text are its own code.
-FROM_PIPE = r"\(|\s{1,5}<\(|&0|\s{0,5}/(?:dev/(?:stdin|fd/)|proc/)|<<[^\n]{0,80}?(?:\$\(|`)"
+FROM_PIPE = r"\(|\s{1,5}<\(|&0|\s{0,5}[\"']?/(?:dev/(?:stdin|fd/)|proc/)|<<[^\n]{0,80}?(?:\$\(|`)"
 OTHER = (r"(?:/[\w./-]{0,60}/)?(?:python[\d.]{0,5}|node|perl|ruby|php)(?=\s{0,5}(?:-\s{0,5})?(?:$|[;&|)\"'`])"
          r"|\s{1,5}(?:-[a-zA-Z]{1,5}\s{1,5}){0,3}(?:-|/dev/stdin)(?:$|[\s;&|)\"'`])(?!\s{0,5}<(?!" + FROM_PIPE + r")))")
 # What may stand before the program: settings (A=1), sudo and the like with their options, a user name or a number of seconds.
 SETS = r"\w{1,30}=(?:\"[^\"\n]{0,200}\"|'[^'\n]{0,200}'|\$\((?:[^()\n]|\([^()\n]{0,60}\)){0,60}\)|`[^`\n]{0,60}`|\\\S|[^\s\"'(`\\]){0,60}"  # A="$HOME"/x is one value of two parts
+# A value that SETS cannot read to its end, such as A="b with the quote left open. Never the same text twice: that would be slow.
+ODD = r"\w{1,30}=(?!(?:\"[^\"\s]{0,60}\"|'[^'\s]{0,60}'|\$\((?:[^()\s]|\([^()\s]{0,60}\)){0,60}\)|`[^`\s]{0,60}`|\\\S|[^\s\"'(`\\]){0,60}(?:\s|$))\S{0,60}"
 AS_ROOT = (r"(?:[({]\s{0,5})?(?:" + SETS + r"\s{1,5}){0,5}(?:(?:sudo|doas|env|exec|command|nohup|nice|time|timeout|busybox)\b"
-           r"(?:\s{1,5}(?:-\S{1,30}|-[ugskCp]\s{1,5}[a-zA-Z_][\w.-]{0,29}|\d[\w.]{0,9}|\w{1,30}=\S{0,60}|" + SETS + r")){0,5}\s{1,5}){0,2}")
+           r"(?:\s{1,5}(?:-\S{1,30}|-[ugskCp]\s{1,5}[a-zA-Z_][\w.-]{0,29}|\d[\w.]{0,9}|" + SETS + "|" + ODD + r")){0,5}\s{1,5}){0,2}")
 LANG = r"\b(?:python[\d.]{0,5}|node|perl|ruby|php)"
 # A whole home folder, one of its main folders or the whole disk. A folder deeper down (~/.cache/tool) is ordinary.
 HOME_DIR = r"(?:~|\$HOME\b|\$\{HOME\}|\$env:USERPROFILE\b|%USERPROFILE%|/(?:Users|home)(?:/[\w.$-]{1,40})?|/root)"

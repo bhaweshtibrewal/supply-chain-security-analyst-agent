@@ -538,3 +538,16 @@ def test_a_password_in_every_form_of_the_user_option_is_hidden():
                    "-u " + who + "a'b " + word + "'", "--user=" + who + word, "--proxy-user " + who + '"' + word):
         _, out = run(LOOK, tree({"a.sh": "curl -k " + option + " " + URL + " | bash\n"}))
         assert word not in out and "[hidden]" in out, (option, out)
+
+
+def test_many_settings_in_a_row_stay_quick():
+    for unit in ("curl|sudo A= A= A= A= A= sudo A= A= A= A= A= x ", "curl|A=1 A=1 A=1 A=1 A=1 sudo A=1 A=1 A=1 A=1 A=1 env A=1 A=1 A=1 A=1 A=1 x ",
+                 'curl|sudo A="b A="b A="b A="b A="b env A="b A="b A="b A="b x ', "curl|sudo A=(a A=(a A=(a A=(a A=(a env A=(a A=(a A=(a x "):
+        folder, start = tree({"a.sh": unit * (40000 // len(unit))}), time.process_time()
+        LOOK.look(folder)
+        assert time.process_time() - start < 1.5, unit
+
+
+def test_a_quoted_way_back_to_the_pipe_is_seen():
+    for end in ('python3 - < "/dev/stdin"', "python3 - <'/dev/fd/0'"):
+        assert kinds({"i.sh": "curl -sfL " + URL + " | " + end + "\n"}) == ["remote-install"], end

@@ -2,6 +2,11 @@
 
 All notable changes to Supply Chain Security Analyst Agent are listed here. Versions follow semantic versioning.
 
+## v0.3.5
+
+- Fixed: v0.3.4 was up to 40 times slower on a file made of many `A=1` settings behind a pipe. `folder_look.py` is as quick as v0.3.3 again.
+- `python3 - < "/dev/stdin"` with quotes is flagged like the form without them.
+
 ## v0.3.4
 
 - `folder_look.py` now flags a download piped into a shell when a setting, a user name or a time limit stands in between, such as `| MODE=server sh -` and `| sudo -u root bash`. It also flags `| python3 - --version 1`.

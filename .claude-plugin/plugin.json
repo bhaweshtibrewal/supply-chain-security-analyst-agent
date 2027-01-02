@@ -1,7 +1,7 @@
 {
   "name": "supply-chain-security-analyst-agent",
   "description": "Use when you are about to install something from the internet and want to know if it is safe: a repo, a package, a desktop tool, an AI agent skill or a connector. Also for checking a folder of installed skills, comparing installed packages with a list of bad versions, judging the access a tool asks for or reading whether files may be used in client work. Proves the source, reads the licence on the files, reads the advisories, checks signatures, looks inside without running anything and does the first run in a throwaway folder. Ends with one verdict card and a list of what was not checked. Not for alerts on dependencies inside your own code (use security-engineer-agent) or for legal sign-off (use head-of-legal-agent).",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
