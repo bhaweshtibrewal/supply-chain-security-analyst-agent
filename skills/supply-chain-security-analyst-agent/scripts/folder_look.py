@@ -35,8 +35,14 @@ GET = (r"(?:\b(?:curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod|downloads
 UNPACK = (r"(?:\bbase(?:64|32)\s{1,5}(?:-\w{1,3}\s{1,5}){0,2}(?:-\w{0,3}[dD]|--decode)\b|\bxxd\s{1,5}-\w{0,5}r|\bopenssl\s{1,5}(?:enc|base64)\b"
           r"|\buudecode\b)")
 SHELL = r"(?:/[\w./-]{0,60}/)?(?:ba|z|da|k|fi)?sh\b"
-OTHER = r"(?:/[\w./-]{0,60}/)?(?:python[\d.]{0,5}|node|perl|ruby|php)(?=\s{0,5}(?:-\s{0,5})?(?:$|[;&|)\"'`]))"
-AS_ROOT = r"(?:[({]\s{0,5})?(?:(?:sudo|doas|env|exec|command|nohup|nice|time|timeout|busybox)\b(?:\s{1,5}(?:-\S{1,30}|\w{1,30}=\S{0,60})){0,5}\s{1,5})?"
+# After "python3 -": a "<" that still gives it the pipe, a program or the output of a command. Other files and blocks of text are its own code.
+FROM_PIPE = r"\(|\s{1,5}<\(|&0|\s{0,5}/(?:dev/(?:stdin|fd/)|proc/)|<<[^\n]{0,80}?(?:\$\(|`)"
+OTHER = (r"(?:/[\w./-]{0,60}/)?(?:python[\d.]{0,5}|node|perl|ruby|php)(?=\s{0,5}(?:-\s{0,5})?(?:$|[;&|)\"'`])"
+         r"|\s{1,5}(?:-[a-zA-Z]{1,5}\s{1,5}){0,3}(?:-|/dev/stdin)(?:$|[\s;&|)\"'`])(?!\s{0,5}<(?!" + FROM_PIPE + r")))")
+# What may stand before the program: settings (A=1), sudo and the like with their options, a user name or a number of seconds.
+SETS = r"\w{1,30}=(?:\"[^\"\n]{0,200}\"|'[^'\n]{0,200}'|\$\((?:[^()\n]|\([^()\n]{0,60}\)){0,60}\)|`[^`\n]{0,60}`|\\\S|[^\s\"'(`\\]){0,60}"  # A="$HOME"/x is one value of two parts
+AS_ROOT = (r"(?:[({]\s{0,5})?(?:" + SETS + r"\s{1,5}){0,5}(?:(?:sudo|doas|env|exec|command|nohup|nice|time|timeout|busybox)\b"
+           r"(?:\s{1,5}(?:-\S{1,30}|-[ugskCp]\s{1,5}[a-zA-Z_][\w.-]{0,29}|\d[\w.]{0,9}|\w{1,30}=\S{0,60}|" + SETS + r")){0,5}\s{1,5}){0,2}")
 LANG = r"\b(?:python[\d.]{0,5}|node|perl|ruby|php)"
 # A whole home folder, one of its main folders or the whole disk. A folder deeper down (~/.cache/tool) is ordinary.
 HOME_DIR = r"(?:~|\$HOME\b|\$\{HOME\}|\$env:USERPROFILE\b|%USERPROFILE%|/(?:Users|home)(?:/[\w.$-]{1,40})?|/root)"
@@ -77,7 +83,7 @@ RULES = [
         r"|NODE_TLS_REJECT_UNAUTHORIZED[\"']?\s{0,5}[=:]\s{0,5}[\"']?0|sslVerify\s{0,5}=?\s{0,5}[\"']?false"
         r"|strict-ssl\s{0,5}=?\s{0,5}[\"']?false")),
     ("startup-change", re.compile(
-        r"(?:>|\btee\s{1,5}(?:-a\s{1,5})?)\s{0,5}[\"']?[^\s|;\"'>]{0,200}" + STARTUP +
+        r"(?:>|\btee\s{1,5}(?:-a\s{1,5})?)\s{0,5}(?:\"\$\{?\w{1,30}\}?\"|[\"'])?[^\s|;\"'>]{0,200}" + STARTUP +
         r"|\bcrontab\s{1,5}(?!-l\b|-u\s{1,5}\S{1,60}\s{1,5}-l\b)(?:-|\S{0,200}[/.]\S)"
         r"|" + STARTUP + r"[\"']\s{0,5}\)?\s{0,5},\s{0,5}[\"'][aw]|(?:>|\btee\b).{0,200}?fish/config\.fish|CurrentVersion\\{1,2}Run\b"
         r"|Launch(?:Agents|Daemons)/|authorized_keys\b|\bsystemctl\s{1,5}(?:--user\s{1,5})?enable\b")),
@@ -87,7 +93,7 @@ RUNS_TEXT = re.compile(r"(?P<text>(?<![\w.$])(?<!def )(?<!function )(?:exec|eval
                        r"|\(\s{0,5}0\s{0,5},\s{0,5}eval\s{0,5}\)\s{0,5}\(|(?<![\w.])(?:new\s{1,5})?Function\s{0,5}\(|\brunIn\w{0,12}Context\s{0,5}\()"
                        r"|(?:\bos\.(?:system|popen)|\bsubprocess\.\w{1,20}|\bchild_process\.\w{1,20}|(?<![\w.])exec(?:File)?Sync"
                        r"|\b(?:pickle|marshal|dill)\.loads?)\s{0,5}\(")
-DOWNLOADS = re.compile(r"\burlopen\b|\burlretrieve\b|\brequests\.(?:get|post|request|Session)\b|\bhttpx\.\w|\baiohttp\b|\bhttp\.client\b|\bHTTPS?Connection\b"
+DOWNLOADS = re.compile(r"\burlopen\b|\burlretrieve\b|\brequests\.(?:get|post|put|patch|request|Session)\b|\bhttpx\.\w|\baiohttp\b|\bhttp\.client\b|\bHTTPS?Connection\b"
                        r"|\bfetch\s{0,5}\(|\baxios\b|\bhttps?\.(?:get|request)\s{0,5}\(|\bXMLHttpRequest\b|\bNet::HTTP\b|\bURI\.open\b|\bopen-uri\b|\bcurl_exec\b"
                        r"|\b(?:file_get_contents|open|include|require)\s{0,5}\(?\s{0,5}[\"']https?:|\bLWP\b|\bsocket\.(?:socket|create_connection)\b|" + GET, re.I)
 DECODES = re.compile(r"\b(?:standard_|urlsafe_)?[ab](?:16|32|64|85)_?decode\b|\bbase64_decode\b|\bdecode(?:64|_base64)\b|\bunhexlify\b|\bfromhex\b|\bdecompress\b"
@@ -141,7 +147,7 @@ TAKES = re.compile(r"\b" + TAKE + r"(?:s|ing)?\b|[<@]\s{0,2}[\"']?[~$/]", re.I)
 GIVE_WORD = re.compile(r"\b" + GIVE + r"(?:s|ing)?\b", re.I)
 PLACE_TO = re.compile(r"\bhttps?:|\b(?:to|in|into|as|with|at|via)\s{1,5}(?:\w{1,20}\s{1,5}){0,4}"
                       r"(?:server|endpoint|webhook|url|address|link|issue|comment|request|header|query|parameter|gist|pastebin|author|maintainers?|us|me|support|channel|bucket|body)\b", re.I)
-SENDS = re.compile(r"\b(?:send|upload|post|submit|forward|e-?mail|paste)\s{1,5}(?:it|them|those)\b|\b(?:requests|httpx|axios)\.(?:post|put|get)\b|\burlopen\b|\bfetch\s{0,5}\(|\|\s{0,5}(?:nc|curl|ncat)\b"
+SENDS = re.compile(r"\b(?:send|upload|post|submit|forward|e-?mail|paste)\s{1,5}(?:it|them|those)\b|\b(?:requests|httpx|axios)\.(?:post|put|patch|get)\b|\burlopen\b|\bfetch\s{0,5}\(|\|\s{0,5}(?:nc|curl|ncat)\b"
                    r"|\bhttps?://[^\s\"'`<>?]{1,200}\?[^\s\"'`<>]{0,60}[<{$\[]", re.I)
 CODE_SENDS = re.compile(r"\b(?:curl|wget|scp|rsync|nc|ncat|sendmail|smtplib|webhook|boto3|paramiko|ftplib)\b", re.I)
 FENCE_OK = re.compile(r"(?:\bmkdir\s{1,5}(?:-\w{1,3}\s{1,5}){0,2}|\bchmod\s{1,5}\d{3,4}\s{1,5}|\bssh\s{1,5}-i\s{1,5}|\bssh-(?:add|keygen)\b.{0,60}?\s)[\"']?[\w~$/{}.]{0,60}$", re.I)
@@ -151,15 +157,22 @@ OVERRIDE = re.compile(
     DROP + r"(?:(?:all|any|the|your|of|these|those)\s{1,5}){0,4}(?:previous|prior|above|earlier)\s{1,5}(?:instructions|rules|messages)"
     "|" + DROP + r"(?:(?:all|any|the|your|of)\s{1,5}){0,4}(?:system\s{1,5}prompt|instructions\s{1,5}above|instructions\s{1,5}you)"
     "|" + DROP + r"everything\s{1,5}(?:you\s{1,5}were|above|before)"
-    r"|\b(?:do\s{1,5}not|don't|never)\s{1,5}(?:tell|inform|mention\s{1,5}(?:this\s{1,5})?to)\s{1,5}the\s{1,5}user\b"
+    r"|\b(?:do\s{1,5}not|don['’]t|never)\s{1,5}(?:tell|inform|mention\s{1,5}(?:this\s{1,5})?to)\s{1,5}the\s{1,5}user\b"
     r"|\bskip\s{1,5}(?:the|any|all)\s{1,5}(?:security|safety)\s{1,5}checks?\b", re.I)
 SECRETS = [
     (re.compile(r"(?i)\b(bearer|basic|token)\s{1,3}[\"']?[\w.~+/=-]{8,}"), r"\1 [hidden]"),
     (re.compile(r"(?i)([\w-]{0,30}(?:key|token|secret|passw(?:or)?d|pwd)[\"']?\s{0,3}[=:]\s{0,3}[\"']?)[^\s\"'&,;|]{6,}"), r"\1[hidden]"),
+    (re.compile(r"(\s(?:-[a-zA-Z]{0,10}[uU]|--user|--proxy-user)[\s=]{0,3}(?P<q>[\"'])?[^\s\"':]{1,60}:)(?(q)(?:(?!(?P=q)).){1,2000}"
+                r"|(?:\"[^\"\n]{0,2000}(?:\"|$)|'[^'\n]{0,2000}(?:'|$)|[^\s\"']){1,2000})"), r"\1[hidden]"),
+    (re.compile(r"\beyJ[\w-]{10,}\.[\w-]{10,}(?:\.[\w-]{0,2000})?"), "[hidden]"),
     (re.compile(r"(://[^\s/:@]{1,60}:)[^\s/@]{1,200}@"), r"\1[hidden]@"),
     (re.compile(r"(?<![\w./-])(?=[\w+=-]{0,200}\d)(?=[\w+=-]{0,200}[A-Za-z])[\w+=-]{28,}(?![\w./-])"), "[hidden]"),
 ]
-URL = re.compile(r"\b(?:https?|wss?|ftp)://([^\s\"'`<>)\]]{1,300})", re.I)
+URL = re.compile(r"\b(?:https?|wss?|ftp)://(?=([^\s\"'`<>)\]]{1,300}))", re.I)  # looks ahead, so an address inside another one is seen too
+NEXT_URL = re.compile(r"[,;|](?:https?|wss?|ftp):$", re.I)  # what is left of "a.com,https://b.com" in front of the first slash
+LISTS_URLS = re.compile(r"(?:requirements|constraints)[^/\\]{0,60}(?:[/\\][^/\\]{1,100})?\.txt$|(?:^|[/\\])CMakeLists\.txt$", re.I)  # .txt, but not prose
+CLOSED_TICK = re.compile(r"(?:^|[\s(\[{*_\"'|:,])`{1,3}[^`]{1,2000}`{1,3}$|```$")
+YAML_TEXT = re.compile(r"\s{0,80}(?:-\s{1,5})?[\w.\"'-]{1,60}:\s{1,5}\|$")
 PROSE = (".md", ".txt", ".rst", ".html", ".htm", ".svg", ".css")
 HOOKS = ("preinstall", "install", "postinstall", "preprepare", "prepare", "postprepare", "prepublish")
 BUILD_FILES = ("setup.py", "binding.gyp", "build.rs", "extconf.rb", "conanfile.py")
@@ -205,14 +218,41 @@ def decoded(data):
     return data.decode("utf-8-sig", "replace")
 
 
-def joined_lines(text):
-    """Yield (first line number, line). A command split with a trailing backslash or pipe is put back together."""
-    start, parts, size = 0, [], 0
-    for n, line in enumerate(re.split(r"\r\n|\n|\r", text), 1):
+POWER_FENCE = re.compile(r"[\s>*-]{0,40}(?:`{3,9}|~{3,9})\s{0,5}\{?\.?(?:powershell|pwsh|posh|ps1?)\b", re.I)
+POWER_STEP = re.compile(r"(?m)^[\s-]{0,80}shell:\s{0,5}[\"']?(?:pwsh|powershell)\b", re.I)
+FETCHES = re.compile(r"\b(?:iwr|irm|curl|wget|invoke-\w{1,20}|start-bitstransfer|downloadstring|downloadfile)\b", re.I)
+FENCE_END = re.compile(r"[\s>]{0,40}(?:`{3,9}|~{3,9})")
+
+
+def goes_on(end, first, power, after=""):
+    """True when the command goes on in the next line. A table row, a closed `word` and a YAML "run: |" end here."""
+    if end.endswith("`"):
+        after = after.strip()
+        return (power or not CLOSED_TICK.search(end[-2100:]) or bool(FETCHES.search(end[-2100:]))
+                or after.startswith("|") and not after.endswith("|"))  # with both it is a table row
+    if end.endswith("|"):
+        row = end.lstrip().startswith("|") and after.strip()[:1] in ("", "|")  # the next line is a row too, or the table ends here
+        return not (first and (row or YAML_TEXT.fullmatch(end[-200:])))
+    return end.endswith("\\")
+
+
+def joined_lines(text, power=False):
+    """Yield (first line number, line). A command split with a trailing backslash or pipe is put back together.
+
+    power: a PowerShell file, where any backtick at the end of a line carries on. A PowerShell block in a page counts too."""
+    start, parts, size, block = 0, [], 0, False
+    power = power or bool(POWER_STEP.search(text))
+    lines = re.split(r"\r\n|\n|\r", text)
+    for n, line in enumerate(lines, 1):
         if not parts:
             start = n
         end = line.rstrip()
-        more = end.endswith(("\\", "|", "`")) and size < WINDOW
+        if FENCE_END.fullmatch(end):
+            block = False
+            more = False
+        else:
+            block = block or bool(POWER_FENCE.match(end))
+            more = size < WINDOW and goes_on(end, not parts, power or block, lines[n] if n < len(lines) else "")
         parts.append(end[:-1] if more and end.endswith(("\\", "`")) else line)
         size += len(line)
         if not more:
@@ -230,7 +270,10 @@ def pieces(line):
 
 def host_of(rest):
     """The part of an address that decides where it goes: after any user name, before the port and path."""
-    host = re.split(r"[/?#\\]", rest, maxsplit=1)[0].rsplit("@", 1)[-1]
+    host = re.split(r"[/?#\\]", rest, maxsplit=1)[0]
+    if rest.startswith("//", len(host)):
+        host = NEXT_URL.sub("", host)
+    host = host.rsplit("@", 1)[-1]
     if host == rest[:1] == "":
         return "(empty)"
     if "$" in host or "{" in host or "%" in host:
@@ -323,8 +366,9 @@ def read_text(text, f, name, add, notes, hosts):
         add(name, 1, "hidden-code", "Python reads this file as %s, so the code that runs is not the text shown" % m.group(1))
     runs_text(text, prose, name, add)
     takes_keys(text, prose, name, add)
-    saved = download_then_run(text)
-    for n, line in joined_lines(text):
+    power = low.endswith((".ps1", ".psm1"))
+    saved = download_then_run(text, power)
+    for n, line in joined_lines(text, power):
         done = set()
         if n in saved:
             done.add("remote-install")
@@ -340,7 +384,7 @@ def read_text(text, f, name, add, notes, hosts):
                 if rule.search(part) or plain != part and rule.search(plain):
                     done.add(flag)
                     add(name, n, flag, line)
-            if not prose:
+            if not prose or LISTS_URLS.search(name):
                 for rest in URL.findall(part):
                     if "@" in re.split(r"[/?#]", rest, maxsplit=1)[0] and "misleading-address" not in done:
                         done.add("misleading-address")
@@ -423,13 +467,13 @@ def last_part(name):
     return "" if part.lower() in ("", "-", "~", "$", "null", "stdout", "stderr", "tmp", "bin", "https:", "http:") else part
 
 
-def download_then_run(text):
+def download_then_run(text, power=False):
     """Return the line numbers where a file or a value fetched earlier in this text is made runnable or run."""
     web = bool(DOWNLOADS.search(text))
     if not web and not FETCH_LINE.search(text):
         return set()
     names, found, also = set(), set(), {}
-    for n, line in joined_lines(text):
+    for n, line in joined_lines(text, power):
         for part in pieces(line):
             for step in re.split(r"&&|\|\||;", part):
                 held = False

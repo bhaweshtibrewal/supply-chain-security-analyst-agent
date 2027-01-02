@@ -2,6 +2,18 @@
 
 All notable changes to Supply Chain Security Analyst Agent are listed here. Versions follow semantic versioning.
 
+## v0.3.4
+
+- `folder_look.py` now flags a download piped into a shell when a setting, a user name or a time limit stands in between, such as `| MODE=server sh -` and `| sudo -u root bash`. It also flags `| python3 - --version 1`.
+- The line number of a flag in a page is now the line to open. Before, a table, a line that ends in a code word, a code fence or a YAML `run: |` gave the number of an earlier line.
+- A PowerShell block in a page and a workflow step with `shell: pwsh` are read as PowerShell, where a backtick carries a command on to the next line.
+- Every address in a line is listed. Before, two addresses with a comma between them gave one wrong name and the second was lost.
+- Addresses in `requirements.txt`, constraints files and `CMakeLists.txt` are listed. They were left out without a word.
+- Code that sends a key file with `requests.put` and `requests.patch` is flagged.
+- "Don't tell the user" with a curly apostrophe is flagged. So is a startup file written as `"$HOME"/.zshrc`.
+- A password after `curl -u` or `curl -ku` and a signed web token are shown as `[hidden]` on a flagged line.
+- `coverage_check.py` reads reports saved by a Windows shell. Before, an incomplete or empty one counted as checked.
+
 ## v0.3.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

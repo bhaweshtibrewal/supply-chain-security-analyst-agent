@@ -26,10 +26,11 @@ def safe(text):
 def state(path):
     with open(path, "rb") as fh:
         data = fh.read()
-    if not data.strip():
+    text = data.decode(json.detect_encoding(data), "replace").lstrip("\ufeff")  # a Windows shell saves UTF-16
+    if not text.strip():
         return "empty"
     try:
-        report = json.loads(data.decode("utf-8-sig", "replace"))
+        report = json.loads(text)
     except (ValueError, RecursionError):
         return "checked"
     if isinstance(report, dict) and "notes" in report and report.get("complete") is not True:

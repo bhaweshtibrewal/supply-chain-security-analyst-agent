@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.3.3"
+version: "0.3.4"
 date-released: 2027-01-02
 keywords:
   - "Supply Chain Security Analyst AI agent"
